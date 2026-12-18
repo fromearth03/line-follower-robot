@@ -18,7 +18,6 @@ A two-wheel robot that follows a wide black line on a white surface. It is writt
 | `test_logic6.c` | Tests of the algorithm that run on a PC |
 | `sim_wobble.c` | PC simulation used to compare versions for wobble |
 | `flash.sh` | Uploads a hex file from Linux |
-| `atmel_studio/` | The same program in one `main.c`, with steps for Atmel Studio 7 |
 | `recordings/` | Data recorded by the robot on the track |
 | `tools/` | Sensor test, motor test and scripts that read the recorder |
 
@@ -56,11 +55,10 @@ avr-objcopy -O ihex -R .eeprom line_follower_v6.elf line_follower_v6.hex
 ./flash.sh line_follower_v6.hex
 ```
 
-`flash.sh` needs `avrdude` and `python3-serial`. The port is `/dev/ttyACM0`; change it with `PORT=/dev/ttyUSB0 ./flash.sh ...`. For Windows see `atmel_studio/STEPS.txt`.
+`flash.sh` needs `avrdude` and `python3-serial`. The port is `/dev/ttyACM0`; change it with `PORT=/dev/ttyUSB0 ./flash.sh ...`.
 
 ## Status
 
 - Version 6.6 followed the real track without wobble, but was too fast and missed some turns.
 - Version 6.7 (this one) uses the same steering at a lower speed. It passes the PC tests and is flashed on the robot, but has not been confirmed on the track yet.
-- The Atmel Studio steps have not been tried on a Windows PC yet.
 - There are no wheel encoders. The LCD shows PWM values, not measured speed.
