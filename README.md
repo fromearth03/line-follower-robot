@@ -18,7 +18,7 @@ A two-wheel robot that follows a wide black line on a white surface. It is writt
 | `test_logic6.c` | Tests of the algorithm that run on a PC |
 | `sim_wobble.c` | PC simulation used to compare versions for wobble |
 | `flash.sh` | Uploads a hex file from Linux |
-| `recordings/` | Data recorded by the robot on the track |
+| `recordings/` | Data recorded by the robot, and a [video of it on the track](recordings/line-follower-10-26s.mp4) |
 | `tools/` | Sensor test, motor test and scripts that read the recorder |
 
 ## Wiring
