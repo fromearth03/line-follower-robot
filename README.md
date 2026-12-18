@@ -1,6 +1,6 @@
 # Line follower robot (Arduino Uno, bare-metal AVR C)
 
-A two-wheel robot that follows a wide black line on a white surface. It is written in C directly on the ATmega328P registers, without the Arduino library.
+A two-wheel robot that follows a wide black line on a white surface. It is written in C directly on the ATmega328P registers.
 
 - PD control on two analog infrared sensors
 - Software PWM from a Timer1 interrupt (40 kHz, 255 steps, 157 Hz)
@@ -60,5 +60,6 @@ avr-objcopy -O ihex -R .eeprom line_follower_v6.elf line_follower_v6.hex
 ## Status
 
 - Version 6.6 followed the real track without wobble, but was too fast and missed some turns.
-- Version 6.7 (this one) uses the same steering at a lower speed. It passes the PC tests and is flashed on the robot, but has not been confirmed on the track yet.
+- Version 6.7 (this one) uses the same steering at a lower speed. It passes the PC tests and follows the real track ([video](recordings/line-follower-10-26s.mp4)).
+- At sharp corners it still runs past the line, then turns back and finds it again. With only two sensors it cannot see a corner coming.
 - There are no wheel encoders. The LCD shows PWM values, not measured speed.
