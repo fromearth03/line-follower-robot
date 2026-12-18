@@ -1,0 +1,7 @@
+*.elf
+*.o
+__pycache__/
+Debug/
+Release/
+.vs/
+avrdude/

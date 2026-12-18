@@ -1,0 +1,34 @@
+LINE ROBOT IN ATMEL STUDIO 7 / MICROCHIP STUDIO
+
+Put all files in C:\LineRobot. If you have no avrdude folder, download
+https://github.com/avrdudes/avrdude/releases/download/v8.3/avrdude-v8.3-windows-x64.zip
+and extract it to C:\LineRobot\avrdude  (so that C:\LineRobot\avrdude\avrdude.exe exists).
+
+A. PROJECT AND HEX FILE
+ 1. File > New > Project > GCC C Executable Project. Name: LineFollower. OK.
+ 2. Device: ATmega328P. OK.   (not 328PB)
+ 3. In main.c press Ctrl+A, Delete. Open C:\LineRobot\main.c in Notepad, copy all, paste. Ctrl+S.
+ 4. Toolbar: change "Debug" to "Release".
+ 5. Build > Build Solution (F7). Wait for "Build succeeded".
+    The hex file is in the project folder: Release\LineFollower.hex
+
+B. FLASH BUTTON (only once)
+ 1. Battery OFF. Plug in the Arduino. Device Manager > Ports: note the COM number, for example COM3.
+ 2. Tools > External Tools > Add. Fill in:
+    Title:      Flash Uno
+    Command:    C:\LineRobot\avrdude\avrdude.exe
+    Arguments (one line, change COM3 to your number):
+-c arduino -p atmega328p -P COM3 -b 115200 -D -U "flash:w:$(ProjectDir)Release\$(TargetName).hex:i"
+    Tick "Use Output window". OK.
+
+C. FLASH
+ 1. Click main.c in Solution Explorer.
+ 2. Tools > Flash Uno.
+ 3. Done when the Output window says "bytes of flash verified".
+
+IF IT FAILS
+ - "can't open device" / "cannot open port": wrong COM number, or another program uses the port.
+ - "not in sync": unplug and plug in the USB, then flash again.
+ - "cannot open file ... .hex": choose Release, press F7, click main.c, flash again.
+ - Build errors: flash the ready file. In Arguments use
+-c arduino -p atmega328p -P COM3 -b 115200 -D -U "flash:w:C:\LineRobot\backup_v6.7.hex:i"
